@@ -10,7 +10,7 @@ def add_expense():
 
     file_exists = os.path.exists("expenses.csv")
     
-    with open("expenses", "a" , newline = "") as file:
+    with open("expenses.csv", "a" , newline = "") as file:
         writer = writer.csv(file)
 
         if not file_exists:
@@ -18,5 +18,31 @@ def add_expense():
         writer.writerow([today, category, amount])
 
     print("Expense Added!")
+
+
+def view_summary():
+    if not os.path.exists("expenses.csv"):
+        print("No expenses found yet")
+        return
+    
+    totals = {}
+
+    with open("expenses.csv" , "r") as file:
+        reader = csv.DictReader(file)
+
+        for row in reader :
+            category = row[reader]
+            amount = float(row[reader])
+            if category in totals :
+                totals[category] += amount
+
+            else :
+                totals[category] = amount
+            
+        print("/n--- Expense summary ---")
+
+        for category,total in totals.items():
+            print(f"{category}: {total}")
+
 
 
