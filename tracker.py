@@ -39,10 +39,29 @@ def view_summary():
             else :
                 totals[category] = amount
             
-        print("/n--- Expense summary ---")
+        print("\n--- Expense summary ---")
 
         for category,total in totals.items():
             print(f"{category}: {total}")
+
+def main():
+    while True:
+        print("\nExpense tracker")
+        print("1. Add expense")
+        print("2. View summary")
+        print("3. Exit")
+
+        choice = input("Choose an option:") 
+
+        if choice == "1" :
+            add_expense()
+        elif choice == "2":
+            view_summary()
+        elif choice =="3":
+            print("goodbye")
+            break
+        else:
+            print("Invalid Option, Try again")
 
 
 
